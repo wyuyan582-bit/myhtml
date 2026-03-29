@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master UI Designer Portfolio - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#080808",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'breath': 'breath 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        breath: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.4', transform: 'scale(0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080808;
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-nav {
+            transition: all 0.3s ease;
+        }
+        .glass-nav.scrolled {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.21, 0.45, 0.32, 0.9);
+        }
+        .hero-title.active span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .char-hover:hover {
+            color: #8b5cf6;
+            transform: skewX(-10deg) scale(1.1);
+            transition: all 0.2s ease;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 96px;
+            height: 96px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .custom-cursor.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .custom-cursor span {
+            color: black;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.21, 0.45, 0.32, 0.9);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Mesh Gradient -->
+    <div id="mesh" class="mesh-gradient"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="custom-cursor">
+        <span>查看案例</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-20 glass-nav">
+        <div class="text-xl font-black tracking-tighter">PORTFOLIO.</div>
+        <div class="hidden md:flex gap-10">
+            <a href="#work" class="text-xs font-bold tracking-widest text-white/50 hover:text-white transition-colors">WORK</a>
+            <a href="#" class="text-xs font-bold tracking-widest text-white/50 hover:text-white transition-colors">ABOUT</a>
+            <a href="#" class="text-xs font-bold tracking-widest text-white/50 hover:text-white transition-colors">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
+        <div id="hero-title" class="hero-title relative z-10 flex flex-col items-center select-none text-center">
+            <div class="flex flex-wrap justify-center overflow-hidden mb-2">
+                <!-- CREATIVE -->
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.1s">C</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.15s">R</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.2s">E</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.25s">A</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.3s">T</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.35s">I</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.4s">V</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.45s">E</span>
+            </div>
+            <div class="flex flex-wrap justify-center overflow-hidden">
+                <!-- UI DESIGNER -->
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.5s">U</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.55s">I</span>
+                <span class="w-[4vw]"></span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.6s">D</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.65s">E</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.7s">S</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.75s">I</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.8s">G</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.85s">N</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.9s">E</span>
+                <span class="char-hover text-[12vw] font-black tracking-tighter leading-[0.8]" style="transition-delay: 0.95s">R</span>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-10 text-[10px] font-bold tracking-[0.4em] text-white/20">SCROLL TO EXPLORE</div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="relative py-40 px-6 md:px-10 bg-background overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="mb-24 reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-[1px] bg-white/20"></div>
+                    <span class="text-[10px] font-bold tracking-[0.5em] text-white/40">作品精选</span>
+                </div>
+                <h2 class="text-5xl md:text-7xl font-black tracking-tighter">打造跨越维度 <br> 的视觉叙事。</h2>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-20 gap-x-10 lg:gap-x-16">
+                
+                <!-- Project 1 -->
+                <a href="pipaxing-case.html" class="md:col-span-2 group relative reveal work-card block" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden border border-[#1A1A1A] bg-[#0A0A0A] aspect-video">
+                        <div class="absolute top-6 left-6 z-20 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-[9px] font-bold tracking-[0.2em] text-white/70 bg-black/40 backdrop-blur-md rounded-full border border-white/10">包装设计</span>
+                            <span class="px-3 py-1 text-[9px] font-bold tracking-[0.2em] text-white/70 bg-black/40 backdrop-blur-md rounded-full border border-white/10">白酒包装</span>
+                        </div>
+                        <img src="image/屏幕截图 2026-03-29 191018.png" class="w-full h-full object-cover grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" alt="">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors duration-500">琵琶行-包装设计|白酒包装设计</h3>
+                            <p class="mt-2 text-sm text-neutral-500 font-medium tracking-wide">包装设计—2026</p>
+                        </div>
+                        <div class="p-2 rounded-full border border-white/5 group-hover:border-purple-500/30 group-hover:bg-purple-500/10 transition-all duration-500">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/20 group-hover:text-purple-400"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="puer-tea-case.html" class="col-span-1 group relative reveal work-card block" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden border border-[#1A1A1A] bg-[#0A0A0A] aspect-[4/3]">
+                        <img src="image/屏幕截图 2026-03-29 191852.png" class="w-full h-full object-cover grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" alt="">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors duration-500">《云南普洱茶包装设计》</h3>
+                        </div>
+                        <div class="p-2 rounded-full border border-white/5 group-hover:border-purple-500/30 group-hover:bg-purple-500/10 transition-all duration-500">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/20 group-hover:text-purple-400"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="wine-case.html" class="col-span-1 group relative reveal work-card block" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden border border-[#1A1A1A] bg-[#0A0A0A] aspect-[4/3]">
+                        <img src="image/屏幕截图 2026-03-29 202154.png" class="w-full h-full object-cover grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" alt="">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors duration-500">《沙砾中的奇迹之酿》</h3>
+                        </div>
+                        <div class="p-2 rounded-full border border-white/5 group-hover:border-purple-500/30 group-hover:bg-purple-500/10 transition-all duration-500">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/20 group-hover:text-purple-400"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 4 -->
+                <a href="poseidon-case.html" class="md:col-span-2 group relative reveal work-card block" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden border border-[#1A1A1A] bg-[#0A0A0A] aspect-video">
+                        <img src="image/屏幕截图 2026-03-29 203103.png" class="w-full h-full object-cover grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" alt="">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight text-white group-hover:text-purple-400 transition-colors duration-500">《Poseidon illustration 红酒包装设计》</h3>
+                        </div>
+                        <div class="p-2 rounded-full border border-white/5 group-hover:border-purple-500/30 group-hover:bg-purple-500/10 transition-all duration-500">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/20 group-hover:text-purple-400"></i>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Status Indicator -->
+    <div class="fixed bottom-10 right-10 flex items-center gap-2 z-50">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] animate-breath"></div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-white/50">OPEN FOR PROJECTS</span>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const mesh = document.getElementById('mesh');
+        const cursor = document.getElementById('cursor');
+        const navbar = document.getElementById('navbar');
+        const heroTitle = document.getElementById('hero-title');
+        const reveals = document.querySelectorAll('.reveal');
+        const workCards = document.querySelectorAll('.work-card');
+
+        // Mouse Move Effects
+        window.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            
+            // Mesh movement
+            mesh.style.left = `${clientX}px`;
+            mesh.style.top = `${clientY}px`;
+
+            // Cursor movement
+            cursor.style.left = `${clientX}px`;
+            cursor.style.top = `${clientY}px`;
+        });
+
+        // Scroll Effects
+        window.addEventListener('scroll', () => {
+            // Navbar glass effect
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll reveal
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        // Work Card Cursor Trigger
+        workCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cursor.classList.add('active');
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.classList.remove('active');
+            });
+        });
+
+        // Trigger initial animations
+        window.onload = () => {
+            heroTitle.classList.add('active');
+            // Trigger first reveal
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

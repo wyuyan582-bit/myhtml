@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沙砾中的奇迹之酿 - 案例详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#080808",
+                        accent: "#8b5cf6",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080808;
+            color: white;
+            cursor: default;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.21, 0.45, 0.32, 0.9);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(8, 8, 8, 0.8) 100%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Back Button -->
+    <a href="portfolio-preview.html.html" class="fixed top-10 left-10 z-50 flex items-center gap-2 group text-white/50 hover:text-white transition-all duration-300">
+        <div class="p-3 rounded-full border border-white/10 group-hover:bg-white group-hover:text-black transition-all">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xs font-bold tracking-widest">返回作品集</span>
+    </a>
+
+    <!-- Main Content -->
+    <main class="w-full">
+        <!-- Hero Section -->
+        <section class="relative w-full h-[80vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 image-container">
+                <img src="image/屏幕截图 2026-03-29 202154.png" class="w-full h-full object-cover" alt="Hero Image">
+            </div>
+            <div class="relative z-10 text-center px-6">
+                <div class="flex items-center justify-center gap-4 mb-6 reveal active">
+                    <div class="w-12 h-[1px] bg-accent"></div>
+                    <span class="text-xs font-bold tracking-[0.5em] text-accent">包装设计</span>
+                    <div class="w-12 h-[1px] bg-accent"></div>
+                </div>
+                <h1 class="text-4xl md:text-7xl font-black tracking-tighter mb-8 reveal active" style="transition-delay: 0.2s">
+                    沙砾中的奇迹之酿
+                </h1>
+            </div>
+        </section>
+
+        <!-- Project Description -->
+        <section class="max-w-4xl mx-auto px-6 py-32">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16">
+                <div class="md:col-span-4 reveal">
+                    <h3 class="text-xs font-bold tracking-[0.4em] text-white/30 mb-4 uppercase">风土之魂</h3>
+                    <p class="text-xl font-serif leading-relaxed text-white/80">
+                        戈壁极限之境，酿出沙漠奇迹佳酿。
+                    </p>
+                </div>
+                <div class="md:col-span-8 space-y-8 reveal" style="transition-delay: 0.2s">
+                    <p class="text-lg leading-relaxed text-white/60">
+                        戈壁极限之境，天山雪水与焉耆风土交融，将烈日星寒封存于果实，酿出沙漠奇迹佳酿。舌尖轻触，北纬42°黄金酿酒带、1000米海拔与15℃昼夜温差的风土缓缓铺展，天然定格葡萄风味的绝佳平衡。
+                    </p>
+                    <p class="text-lg leading-relaxed text-white/60">
+                        10年老树葡萄经手工甄选，入法国橡木桶陈酿，单宁丝滑如草莓慕斯，蕴藏时光沉淀的深邃韵味；72小时低温浸渍释放葡萄精华，±0.5℃精准控温加持苹乳发酵，让酸度温润明亮，酒体在醇厚与轻盈间达成精妙平衡，恰似戈壁与雪水在杯中完美共生。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="px-6 md:px-10 pb-40">
+            <div class="max-w-7xl mx-auto">
+                <div class="rounded-2xl overflow-hidden border border-white/5 reveal">
+                    <img src="image/屏幕截图 2026-03-29 214639.png" class="w-full object-cover" alt="Detail Image">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-20 text-center border-t border-white/5">
+        <p class="text-[10px] font-bold tracking-[0.5em] text-white/20 uppercase">End of Project</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Scroll Reveal logic
+        const reveals = document.querySelectorAll('.reveal');
+        const checkReveal = () => {
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', checkReveal);
+        window.onload = checkReveal;
+    </script>
+</body>
+</html>
